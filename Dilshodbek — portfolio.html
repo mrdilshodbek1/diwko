@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Dilshodbek — yosh dasturchi portfoliosi</title>
+    <meta name="description"
+        content="Dilshodbek — veb-dasturlash va zamonaviy raqamli yechimlarga qiziquvchi yosh dasturchi. Loyihalar, ko‘nikmalar va o‘rganish yo‘li.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' fill='%23f5f5f5' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #090909;
+            --bg2: #111;
+            --card: #161616;
+            --bd: #292929;
+            --tx: #F5F5F5;
+            --mu: #A1A1AA;
+            --r: 20px
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 76px;
+            background: var(--bg)
+        }
+
+        body {
+            font-family: Manrope, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--tx);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        :focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+            border-radius: 6px
+        }
+
+        .w {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 22px
+        }
+
+        section {
+            padding: 96px 0;
+            position: relative
+        }
+
+        h2 {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            line-height: 1.1
+        }
+
+        .sub {
+            color: var(--mu);
+            margin: 10px 0 40px;
+            max-width: 52ch
+        }
+
+        /* nav */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            padding-top: env(safe-area-inset-top, 0px);
+            transition: .3s
+        }
+
+        nav.s {
+            background: rgba(9, 9, 9, .7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .nb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 68px
+        }
+
+        .logo {
+            font-weight: 800;
+            letter-spacing: .06em
+        }
+
+        .nl {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            padding: 0
+        }
+
+        .nl a {
+            position: relative;
+            font-size: 14px;
+            color: var(--mu);
+            padding: 6px 0;
+            transition: .2s
+        }
+
+        .nl a:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 1px;
+            width: 100%;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s
+        }
+
+        .nl a:hover,
+        .nl a.on {
+            color: #fff
+        }
+
+        .nl a:hover:after,
+        .nl a.on:after {
+            transform: scaleX(1)
+        }
+
+        .bg {
+            display: none;
+            background: none;
+            border: 1px solid var(--bd);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px
+        }
+
+        @media(max-width:860px) {
+            .bg {
+                display: block
+            }
+
+            .nl {
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: rgba(9, 9, 9, .97);
+                border-bottom: 1px solid var(--bd);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height .4s ease
+            }
+
+            .nl.o {
+                max-height: 420px
+            }
+
+            .nl a {
+                display: block;
+                padding: 15px 22px;
+                font-size: 16px
+            }
+
+            .nl a:after {
+                display: none
+            }
+        }
+
+        /* hero */
+        #bosh {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: 110px 0 70px;
+            overflow: hidden
+        }
+
+        #bosh:before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(40% 40% at 25% 30%, rgba(255, 255, 255, .07), transparent), radial-gradient(35% 35% at 80% 70%, rgba(180, 185, 200, .06), transparent);
+            animation: amb 22s ease-in-out infinite alternate
+        }
+
+        #bosh:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--bd) 1px, transparent 1px), linear-gradient(90deg, var(--bd) 1px, transparent 1px);
+            background-size: 64px 64px;
+            opacity: .18;
+            -webkit-mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent);
+            mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent)
+        }
+
+        @keyframes amb {
+            to {
+                transform: translate(4%, 3%) scale(1.08)
+            }
+        }
+
+        .hg {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 56px;
+            align-items: center;
+            position: relative;
+            z-index: 2
+        }
+
+        @media(max-width:860px) {
+            .hg {
+                grid-template-columns: 1fr;
+                gap: 40px
+            }
+        }
+
+        .tag {
+            font-size: 12px;
+            letter-spacing: .18em;
+            color: var(--mu)
+        }
+
+        h1 {
+            font-size: clamp(48px, 10vw, 96px);
+            font-weight: 800;
+            letter-spacing: -.045em;
+            line-height: 1;
+            margin: 14px 0 20px;
+            background: linear-gradient(180deg, #fff, #a8a8b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .lead {
+            color: var(--mu);
+            max-width: 50ch;
+            font-size: 17px
+        }
+
+        .typ {
+            margin: 20px 0 30px;
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 30px
+        }
+
+        .typ i {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: #fff;
+            vertical-align: -3px;
+            margin-left: 3px;
+            animation: bl 1s steps(1) infinite
+        }
+
+        @keyframes bl {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .b {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid var(--bd);
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform .2s, background .2s, box-shadow .2s
+        }
+
+        .b:hover {
+            transform: translateY(-2px)
+        }
+
+        .b:active {
+            transform: scale(.97)
+        }
+
+        .b.p {
+            background: #f5f5f5;
+            color: #090909;
+            border-color: #f5f5f5
+        }
+
+        .b.p:hover {
+            box-shadow: 0 8px 30px rgba(255, 255, 255, .18)
+        }
+
+        .b.g:hover {
+            background: var(--card)
+        }
+
+        .st {
+            margin-top: 30px;
+            color: var(--mu);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e5e5e5;
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, .5);
+            animation: pu 2.4s infinite
+        }
+
+        @keyframes pu {
+            70% {
+                box-shadow: 0 0 0 9px rgba(255, 255, 255, 0)
+            }
+        }
+
+        .ph {
+            aspect-ratio: 4/5;
+            max-width: 400px;
+            width: 100%;
+            margin-left: auto;
+            border-radius: 28px;
+            border: 1px solid var(--bd);
+            background: linear-gradient(160deg, #1b1b1d, #0f0f10);
+            box-shadow: 0 0 70px rgba(220, 220, 230, .08);
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--mu);
+            font-size: 13px;
+            padding: 20px
+        }
+
+        .ph img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ph b {
+            display: block;
+            font-size: 64px;
+            color: #3a3a3e;
+            font-weight: 800;
+            letter-spacing: -.05em
+        }
+
+        @media(max-width:860px) {
+            .ph {
+                margin: 0;
+                max-width: 320px
+            }
+        }
+
+        .sc {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            width: 22px;
+            height: 36px;
+            border: 1px solid #444;
+            border-radius: 12px;
+            transform: translateX(-50%);
+            z-index: 2
+        }
+
+        .sc:after {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            width: 3px;
+            height: 7px;
+            margin-left: -1.5px;
+            border-radius: 2px;
+            background: #ccc;
+            animation: sd 2s infinite
+        }
+
+        @keyframes sd {
+            60% {
+                transform: translateY(10px);
+                opacity: 0
+            }
+        }
+
+        /* cards */
+        .grid {
+            display: grid;
+            gap: 18px
+        }
+
+        .g3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .g4 {
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr))
+        }
+
+        .g2 {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        @media(max-width:860px) {
+
+            .g3,
+            .g2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .cd {
+            background: var(--card);
+            border: 1px solid var(--bd);
+            border-radius: var(--r);
+            padding: 24px;
+            transition: transform .3s, border-color .3s, box-shadow .3s
+        }
+
+        .cd:hover {
+            transform: translateY(-4px);
+            border-color: #444;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .4)
+        }
+
+        .cd h3 {
+            font-size: 17px;
+            margin: 12px 0 6px
+        }
+
+        .cd p {
+            color: var(--mu);
+            font-size: 14px
+        }
+
+        .ic {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg2);
+            border: 1px solid var(--bd);
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ddd
+        }
+
+        .ab {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 48px;
+            align-items: center
+        }
+
+        @media(max-width:860px) {
+            .ab {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .vis {
+            aspect-ratio: 1;
+            border-radius: 28px;
+            border: 1px solid var(--bd);
+            background: radial-gradient(circle at 30% 25%, #222, #101010);
+            display: grid;
+            place-items: center;
+            font: 700 14px/1.9 ui-monospace, monospace;
+            color: #8a8a92;
+            padding: 26px;
+            text-align: left
+        }
+
+        .ab p.t {
+            color: #d4d4d8;
+            font-size: 17px;
+            margin-bottom: 24px
+        }
+
+        /* timeline */
+        .tl {
+            position: relative;
+            padding-left: 44px;
+            max-width: 760px
+        }
+
+        .tl:before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: linear-gradient(#fff, #333);
+            transform-origin: top;
+            transform: scaleY(var(--p, 0))
+        }
+
+        .ms {
+            position: relative;
+            margin-bottom: 18px
+        }
+
+        .ms .n {
+            position: absolute;
+            left: -44px;
+            top: 20px;
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1px solid #555;
+            display: grid;
+            place-items: center;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .bd {
+            display: inline-block;
+            font-size: 12px;
+            border: 1px solid var(--bd);
+            border-radius: 999px;
+            padding: 2px 12px;
+            margin-top: 10px;
+            color: var(--mu)
+        }
+
+        .bd.j {
+            color: #fff;
+            border-color: #888
+        }
+
+        .bd.t {
+            background: #f5f5f5;
+            color: #090909;
+            border-color: #f5f5f5
+        }
+
+        /* projects */
+        .pj {
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .cv {
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1c1c1f, #0e0e0f);
+            position: relative;
+            display: grid;
+            place-items: center
+        }
+
+        .cv>* {
+            transition: transform .6s
+        }
+
+        .pj:hover .cv>* {
+            transform: scale(1.07)
+        }
+
+        .cv img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .cv span {
+            font-size: 44px;
+            font-weight: 800;
+            color: #2e2e32;
+            letter-spacing: -.04em
+        }
+
+        .pb {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .tg {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .tg li {
+            list-style: none;
+            font-size: 12px;
+            color: var(--mu);
+            border: 1px solid var(--bd);
+            border-radius: 8px;
+            padding: 2px 9px
+        }
+
+        .pl {
+            margin-top: auto;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-weight: 600;
+            padding-top: 8px
+        }
+
+        .pl a {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        .pl a em {
+            font-style: normal;
+            transition: transform .25s
+        }
+
+        .pl a:hover em {
+            transform: translate(4px, -3px)
+        }
+
+        .pl small {
+            color: var(--mu);
+            font-weight: 400
+        }
+
+        /* goals */
+        .gl {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start
+        }
+
+        .gl .ic {
+            flex: none
+        }
+
+        /* contact */
+        .fm {
+            display: grid;
+            gap: 16px;
+            max-width: 620px
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            display: grid;
+            gap: 8px
+        }
+
+        input,
+        textarea {
+            font: inherit;
+            background: var(--card);
+            border: 1px solid var(--bd);
+            color: #fff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            width: 100%
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #aaa;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, .08)
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+
+        .er {
+            color: #ff9a9a;
+            font-size: 13px;
+            font-weight: 400;
+            min-height: 0
+        }
+
+        #res {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--bd);
+            font-size: 14px;
+            display: none
+        }
+
+        #res.show {
+            display: block
+        }
+
+        #res.ok {
+            border-color: #7fd69a;
+            color: #a8e9bc
+        }
+
+        #res.no {
+            border-color: #ff9a9a;
+            color: #ffc0c0
+        }
+
+        .so {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap
+        }
+
+        /* footer */
+        footer {
+            border-top: 1px solid var(--bd);
+            padding: 40px 0;
+            color: var(--mu);
+            font-size: 14px
+        }
+
+        .fr {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .fr ul {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 0
+        }
+
+        .fr li {
+            list-style: none
+        }
+
+        .fr a:hover {
+            color: #fff
+        }
+
+        #up {
+            position: fixed;
+            right: max(18px, env(safe-area-inset-right, 0px));
+            bottom: max(18px, env(safe-area-inset-bottom, 0px));
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            color: #090909;
+            border: 0;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: .35s;
+            z-index: 40
+        }
+
+        #up.v {
+            opacity: 1;
+            transform: none;
+            pointer-events: auto
+        }
+
+        #up:hover {
+            transform: translateY(-3px)
+        }
+
+        /* reveal */
+        .rv {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .8s ease, transform .8s ease;
+            transition-delay: var(--d, 0s)
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *:before,
+            *:after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="nav">
+        <div class="w nb">
+            <a href="#bosh" class="logo" aria-label="Bosh sahifaga">DILSHODBEK.</a>
+            <button class="bg" id="bg" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nl">☰</button>
+            <ul class="nl" id="nl">
+                <li><a href="#bosh">Bosh sahifa</a></li>
+                <li><a href="#haqimda">Men haqimda</a></li>
+                <li><a href="#konikma">Ko‘nikmalar</a></li>
+                <li><a href="#loyiha">Loyihalar</a></li>
+                <li><a href="#yol">O‘rganish yo‘lim</a></li>
+                <li><a href="#aloqa">Bog‘lanish</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="bosh">
+            <div class="w hg">
+                <div>
+                    <p class="tag rv">ASSALOMU ALAYKUM, MEN</p>
+                    <h1 class="rv" style="--d:.1s">Dilshodbek</h1>
+                    <p class="lead rv" style="--d:.2s">Texnologiya, dasturlash va zamonaviy raqamli yechimlar yaratishga
+                        qiziquvchi yosh dasturchi.</p>
+                    <p class="typ rv" style="--d:.3s" aria-live="off"><span id="ty"></span><i></i></p>
+                    <div class="btns rv" style="--d:.4s"><a class="b p" href="#loyiha">Loyihalarimni ko‘rish</a><a
+                            class="b g" href="#aloqa">Men bilan bog‘lanish</a></div>
+                    <p class="st rv" style="--d:.5s"><span class="dot"></span>Doimiy o‘rganish va rivojlanish yo‘lida
+                    </p>
+                </div>
+                <div class="ph rv" style="--d:.3s" id="ph">
+                    <div><b>D</b>Profil rasmi uchun joy<br><img src="dds.jpg" alt="Profil rasmi"></div>
+                </div>
+            </div>
+            <div class="sc" aria-hidden="true"></div>
+        </section>
+
+        <section id="haqimda">
+            <div class="w">
+                <h2 class="rv">Men haqimda</h2>
+                <p class="sub rv">Qiziqishlarim, maqsadlarim va rivojlanish yo‘lim.</p>
+                <div class="ab">
+                    <div class="vis rv" aria-hidden="true">
+                        <div>const men = {<br>&nbsp;&nbsp;ism: "Dilshodbek",<br>&nbsp;&nbsp;yol:
+                            "o‘rganish",<br>&nbsp;&nbsp;maqsad: "yaratish"<br>};</div>
+                    </div>
+                    <div>
+                        <p class="t rv" id="abt"></p>
+                        <div class="grid g3" id="abc"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="konikma" style="background:var(--bg2)">
+            <div class="w">
+                <h2 class="rv">Ko‘nikmalarim</h2>
+                <p class="sub rv">Hozir o‘rganayotgan va foydalanayotgan texnologiyalar.</p>
+                <div class="grid g4" id="sk"></div>
+            </div>
+        </section>
+
+        <section id="loyiha">
+            <div class="w">
+                <h2 class="rv">Loyihalarim</h2>
+                <p class="sub rv">G‘oyalarni amaliy raqamli yechimlarga aylantirish.</p>
+                <div class="grid g3" id="pr"></div>
+            </div>
+        </section>
+
+        <section id="yol" style="background:var(--bg2)">
+            <div class="w">
+                <h2 class="rv">O‘rganish yo‘lim</h2>
+                <p class="sub rv">Namunaviy bosqichlar. Holatini o‘zingiz tahrirlaysiz.</p>
+                <div class="tl" id="tl"></div>
+            </div>
+        </section>
+
+        <section id="maqsad">
+            <div class="w">
+                <h2 class="rv">Oldimga qo‘ygan maqsadlarim</h2>
+                <p class="sub rv"></p>
+                <div class="grid g2" id="gl"></div>
+            </div>
+        </section>
+
+        <section id="aloqa" style="background:var(--bg2)">
+            <div class="w">
+                <h2 class="rv">Keling, bog‘lanamiz</h2>
+                <p class="sub rv">Taklif, savol yoki hamkorlik uchun menga yozishingiz mumkin.</p>
+                <form class="fm rv" id="fm" novalidate>
+                    <label>Ism<input name="name" autocomplete="name" required><span class="er" id="e1"></span></label>
+                    <label>Elektron pochta<input name="email" type="email" autocomplete="email" required><span
+                            class="er" id="e2"></span></label>
+                    <label>Xabar<textarea name="message" required></textarea><span class="er" id="e3"></span></label>
+                    <button class="b p" id="sb" type="submit" style="justify-self:start">Xabar yuborish</button>
+                    <div id="res" role="status" aria-live="polite"></div>
+                </form>
+                <div class="so" id="so"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="w fr">
+            <div>Dilshodbek tomonidan yaratildi.<br>© <span id="yr"></span> Barcha huquqlar himoyalangan.</div>
+            <ul>
+                <li><a href="#haqimda">Men haqimda</a></li>
+                <li><a href="#loyiha">Loyihalar</a></li>
+                <li><a href="#yol">O‘rganish yo‘lim</a></li>
+                <li><a href="#aloqa">Bog‘lanish</a></li>
+            </ul>
+            <div class="so" id="fso" style="margin:0"></div>
+        </div>
+    </footer>
+    <button id="up" aria-label="Yuqoriga qaytish">↑</button>
+
+    <script>
+        /* ============ TAHRIRLASH UCHUN SOZLAMALAR ============ */
+        const CONFIG = {
+            photo: "",                 // masalan: "rasm.jpg" — bo'sh bo'lsa, joy ushlagich ko'rinadi
+            formEndpoint: "",          // masalan: Formspree manzili "https://formspree.io/f/XXXX". Bo'sh bo'lsa, forma yubormaydi
+            social: { telegram: "", instagram: "", github: "" }, // to'liq havolalar; bo'sh bo'lsa ko'rinmaydi
+            typing: ["Veb-dasturlashga qiziquvchi", "Kelajak dasturchisi", "Raqamli loyihalar yaratuvchisi"],
+            about: "Men Dilshodbekman. Zamonaviy texnologiyalar, veb-saytlar yaratish, dasturlash va foydali raqamli mahsulotlar ishlab chiqishga qiziqaman. Har bir yangi loyiha orqali bilimlarimni oshirishga, yangi texnologiyalarni o‘rganishga va ijodiy g‘oyalarni amaliy natijaga aylantirishga intilaman.",
+            cards: [["Qiziqishim", "dasturlash va texnologiyalar"], ["Maqsadim", "malakali dasturchi bo‘lish"], ["Yondashuvim", "o‘rganish, tajriba va rivojlanish"]],
+            skills: [["HTML", "Veb-sahifa tuzilmasi va semantik belgilash."], ["CSS", "Dizayn, joylashuv va animatsiyalar."], ["JS", "Sahifalarni interaktiv qilish."], ["Py", "Skriptlar va backend asoslari."], ["Re", "Komponentli zamonaviy interfeyslar."], ["Tw", "Tez va tartibli uslublash."], ["RWD", "Har qanday ekranga mos sahifalar."], ["Fg", "Interfeys dizayni va maketlar."], ["TG", "Buyurtma va xabarlar uchun botlar."], ["Web", "Saytni g‘oyadan tayyor holatgacha yaratish."]].map(s => ({ i: s[0], n: ["HTML", "CSS", "JavaScript", "Python", "React", "Tailwind CSS", "Responsive Web Design", "UI/UX va Figma", "Telegram botlar", "Veb-sayt yaratish"][["HTML", "CSS", "JS", "Py", "Re", "Tw", "RWD", "Fg", "TG", "Web"].indexOf(s[0])], d: s[1] })),
+            // holat: "Rejada" | "Jarayonda" | "Tugallangan"
+            journey: [["HTML va CSS asoslari", "Sahifa tuzilmasi va uslublash asoslari.", "Jarayonda"], ["JavaScript va interaktiv interfeyslar", "Hodisalar, DOM va dinamik sahifalar.", "Jarayonda"], ["React va zamonaviy frontend", "Komponentlar va holat boshqaruvi.", "Rejada"], ["Python va backend asoslari", "Server mantiqi va API yaratish.", "Rejada"], ["Ma’lumotlar bazasi bilan ishlash", "Ma’lumotlarni saqlash va so‘rovlar.", "Rejada"], ["UI/UX dizayn va Figma", "Foydalanuvchiga qulay dizayn yaratish.", "Rejada"], ["Xavfsiz va sifatli dasturiy mahsulotlar", "Xavfsizlik va kod sifati amaliyotlari.", "Rejada"]],
+            // url/github: faqat haqiqiy havola bo'lsa yozing; bo'sh bo'lsa tugma ko'rinmaydi. cover: rasm yo'li
+            projects: [
+                { title: "Ezoz Market", desc: "Onlayn savdo platformasi.", tags: ["Veb-sayt", "Telegram bot"], status: "Jarayonda", url: "", github: "", cover: "" },
+                { title: "Bek Palov", desc: "Restoran menyusi va buyurtma sayti.", tags: ["Veb-sayt", "Buyurtma"], status: "Jarayonda", url: "", github: "", cover: "" },
+                { title: "Telegram Bot", desc: "Buyurtmalarni boshqarish tizimi.", tags: ["Telegram bot", "Python"], status: "Jarayonda", url: "", github: "", cover: "" },
+                { title: "Bilyard boshqaruvi", desc: "Hisob-kitob va mijozlarni boshqarish interfeysi.", tags: ["Veb-ilova", "JavaScript"], status: "Jarayonda", url: "", github: "", cover: "" },
+                { title: "Shaxsiy portfolio", desc: "Mening shaxsiy veb-saytim.", tags: ["HTML", "CSS", "JavaScript"], status: "Tayyor", url: "#bosh", github: "", cover: "" }
+            ],
+            goals: ["Dasturlash bo‘yicha bilimlarimni chuqurlashtirish.", "Zamonaviy va foydali veb-ilovalar yaratish.", "Backend va ma’lumotlar bazalarini o‘rganish.", "UI/UX dizayn ko‘nikmalarini rivojlantirish.", "O‘z loyihalarimni real foydalanuvchilarga taqdim etish."]
+        };
+        /* ====================================================== */
+        const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        $("#abt").textContent = CONFIG.about;
+        $("#abc").innerHTML = CONFIG.cards.map((c, i) => `<div class="cd rv" style="--d:${i * .1}s"><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+        $("#sk").innerHTML = CONFIG.skills.map((s, i) => `<div class="cd rv" style="--d:${(i % 4) * .08}s"><div class="ic">${esc(s.i)}</div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p></div>`).join("");
+        $("#pr").innerHTML = CONFIG.projects.map((p, i) => {
+            const L = []; if (p.url) L.push(`<a href="${esc(p.url)}"${p.url[0] !== "#" ? ' target="_blank" rel="noopener"' : ''}>Loyihani ko‘rish <em>↗</em></a>`);
+            if (p.github) L.push(`<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub kodi <em>↗</em></a>`);
+            if (!L.length) L.push(`<small>Havola hali qo‘shilmagan</small>`);
+            return `<article class="cd pj rv" style="--d:${(i % 3) * .1}s"><div class="cv">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)} loyihasi muqovasi" loading="lazy">` : `<span>${esc(p.title[0])}</span>`}</div><div class="pb"><h3 style="margin-top:0">${esc(p.title)}</h3><p>${esc(p.desc)}</p><ul class="tg" style="padding:0">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul><p style="font-size:13px;margin-bottom:8px">Holati: ${esc(p.status)}</p><div class="pl">${L.join("")}</div></div></article>`
+        }).join("");
+        const cl = { Rejada: "", Jarayonda: "j", Tugallangan: "t" };
+        $("#tl").innerHTML = CONFIG.journey.map((m, i) => `<div class="cd ms rv"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3 style="margin-top:0">${esc(m[0])}</h3><p>${esc(m[1])}</p><span class="bd ${cl[m[2]] || ""}">${esc(m[2])}</span></div>`).join("");
+        $("#gl").innerHTML = CONFIG.goals.map((g, i) => `<div class="cd gl rv" style="--d:${(i % 2) * .1}s"><div class="ic">${i + 1}</div><p style="color:#e4e4e7;font-size:16px">${esc(g)}</p></div>`).join("");
+        const sn = { telegram: "Telegram", instagram: "Instagram", github: "GitHub" };
+        const soc = Object.entries(CONFIG.social).filter(e => e[1]).map(e => `<a class="b g" href="${esc(e[1])}" target="_blank" rel="noopener">${sn[e[0]]}</a>`).join("");
+        $("#so").innerHTML = soc; $("#fso").innerHTML = soc; $("#yr").textContent = new Date().getFullYear();
+        if (CONFIG.photo) { const im = new Image(); im.alt = "Dilshodbekning profil rasmi"; im.onload = () => { $("#ph").innerHTML = ""; $("#ph").appendChild(im) }; im.src = CONFIG.photo }
+        /* typing */
+        (() => {
+            const el = $("#ty"), w = CONFIG.typing; if (rm) { el.textContent = w[0]; return } let i = 0, j = 0, d = 0;
+            (function t() {
+                const s = w[i]; j += d ? -1 : 1; el.textContent = s.slice(0, j); let ms = d ? 35 : 70;
+                if (!d && j === s.length) { d = 1; ms = 1600 } else if (d && j === 0) { d = 0; i = (i + 1) % w.length; ms = 350 } setTimeout(t, ms)
+            })()
+        })();
+        /* nav, scroll */
+        const nav = $("#nav"), up = $("#up"), nl = $("#nl"), bg = $("#bg");
+        bg.onclick = () => { const o = nl.classList.toggle("o"); bg.setAttribute("aria-expanded", o); bg.textContent = o ? "✕" : "☰" };
+        nl.addEventListener("click", e => { if (e.target.tagName === "A") { nl.classList.remove("o"); bg.setAttribute("aria-expanded", false); bg.textContent = "☰" } });
+        up.onclick = () => scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" });
+        const tl = $("#tl");
+        addEventListener("scroll", () => {
+            nav.classList.toggle("s", scrollY > 20); up.classList.toggle("v", scrollY > 700);
+            const r = tl.getBoundingClientRect(); tl.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height)));
+            const ph = $("#ph"); if (!rm && scrollY < 900) ph.style.translate = "0 " + (scrollY * .05) + "px"
+        }, { passive: true });
+        const secs = [...document.querySelectorAll("main section")], links = [...nl.querySelectorAll("a")];
+        new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)) } }), { rootMargin: "-45% 0px -50% 0px" }).observe && secs.forEach(s => 0);
+        const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)) }), { rootMargin: "-45% 0px -50% 0px" }); secs.forEach(s => so.observe(s));
+        const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target) } }), { threshold: .12 });
+        document.querySelectorAll(".rv").forEach(e => ro.observe(e));
+        /* form */
+        const fm = $("#fm"), res = $("#res"), msg = (t, k) => { res.className = "show " + k; res.textContent = t };
+        fm.addEventListener("submit", async e => {
+            e.preventDefault(); res.className = "";
+            const f = new FormData(fm), n = f.get("name").trim(), m = f.get("email").trim(), x = f.get("message").trim(); let bad = 0;
+            const v = (id, c, t) => { $(id).textContent = c ? "" : t; if (!c) bad++ };
+            v("#e1", n.length > 1, "Ismingizni kiriting."); v("#e2", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m), "To‘g‘ri elektron pochta kiriting."); v("#e3", x.length >= 5, "Xabar kamida 5 belgidan iborat bo‘lsin.");
+            if (bad) { fm.querySelector("input:invalid,input,textarea").focus(); return }
+            if (!CONFIG.formEndpoint) { msg("Forma hali sozlanmagan, shuning uchun xabar yuborilmadi. Egasi CONFIG.formEndpoint ga Formspree kabi xizmat manzilini yozishi kerak.", "no"); return }
+            const b = $("#sb"); b.disabled = true; b.textContent = "Yuborilmoqda...";
+            try {
+                const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ name: n, email: m, message: x }) });
+                if (!r.ok) throw 0; fm.reset(); msg("Xabaringiz yuborildi. Rahmat!", "ok")
+            }
+            catch { msg("Xabar yuborilmadi. Biroz keyin qayta urinib ko‘ring.", "no") }
+            b.disabled = false; b.textContent = "Xabar yuborish"
+        });
+    </script>
+</body>
+
+</html>
